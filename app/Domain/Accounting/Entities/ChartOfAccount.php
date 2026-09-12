@@ -4,6 +4,14 @@ declare(strict_types=1);
 
 namespace App\Domain\Accounting\Entities;
 
+/**
+ * ChartOfAccount — Domain Entity.
+ *
+ * Skeleton entity: hanya berisi identity & state dasar, TANPA Eloquent/Laravel.
+ * Business behavior (mis. activate(), deactivate(), assertCanBeDeleted())
+ * ditambahkan di sini ketika business rule sudah benar-benar didefinisikan.
+ * Jangan mengarang behavior sebelum rule tersebut nyata ada.
+ */
 class ChartOfAccount
 {
     public function __construct(
@@ -32,4 +40,13 @@ class ChartOfAccount
             'updated_at' => $this->updatedAt?->format('Y-m-d H:i:s'),
         ];
     }
+
+    // ── Extension point (jangan diaktifkan sebelum rule bisnis nyata ada) ──
+    //
+    // public function assertCanBeDeleted(): void
+    // {
+    //     if ($this->hasRelatedRecords) {
+    //         throw new \DomainException('ChartOfAccount cannot be deleted.');
+    //     }
+    // }
 }

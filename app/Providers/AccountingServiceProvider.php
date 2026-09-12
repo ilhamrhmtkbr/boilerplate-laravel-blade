@@ -13,22 +13,12 @@ class AccountingServiceProvider extends ServiceProvider
     {
         $this->app->bind(
             \App\Domain\Accounting\Repositories\Contracts\ChartOfAccountRepositoryInterface::class,
-            \App\Infrastructure\Accounting\Repositories\ChartOfAccountRepository::class,
+            \App\Infrastructure\Accounting\Persistence\Eloquent\ChartOfAccountRepository::class,
         );
 
         $this->app->bind(
-            \App\Domain\Accounting\Repositories\Contracts\GeneralLedgerRepositoryInterface::class,
-            \App\Infrastructure\Accounting\Repositories\GeneralLedgerRepository::class,
-        );
-
-        $this->app->bind(
-            \App\Domain\Accounting\Repositories\Contracts\TrialBalanceRepositoryInterface::class,
-            \App\Infrastructure\Accounting\Repositories\TrialBalanceRepository::class,
-        );
-
-        $this->app->bind(
-            \App\Domain\Accounting\Repositories\Contracts\ClosingEntryRepositoryInterface::class,
-            \App\Infrastructure\Accounting\Repositories\ClosingEntryRepository::class,
+            \App\Application\Accounting\ChartOfAccount\Contracts\ChartOfAccountQueryRepositoryInterface::class,
+            \App\Infrastructure\Accounting\Persistence\Eloquent\ChartOfAccountQueryRepository::class,
         );
 
     }
