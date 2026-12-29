@@ -14,6 +14,28 @@ class ChartOfAccountModel extends Model
 
     protected $table = 'chart_of_accounts';
 
-    /** @var list<string> */
-    protected $fillable = ['name'];
+    protected $guarded = ['id'];
+
+    protected $casts = [
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
+    protected function createdAtFormatted(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                return $this->created_at?->translatedFormat('l, d F Y H:i');
+            }
+        );
+    }
+
+    protected function updatedAtFormatted(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                return $this->updated_at?->translatedFormat('l, d F Y H:i');
+            }
+        );
+    }
 }
