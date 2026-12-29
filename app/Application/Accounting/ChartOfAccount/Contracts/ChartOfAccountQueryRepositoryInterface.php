@@ -4,15 +4,12 @@ declare(strict_types=1);
 
 namespace App\Application\Accounting\ChartOfAccount\Contracts;
 
-use Illuminate\Pagination\LengthAwarePaginator;
+use App\Application\Shared\DTOs\ListCriteria;
+use App\Application\Shared\DTOs\PaginatedResult;
 
-/**
- * ChartOfAccountQueryRepositoryInterface — abstraksi READ side.
- * Implementasi boleh langsung mengembalikan Eloquent Model tanpa mapping
- * ke Domain Entity, karena read model tidak perlu domain purity.
- */
+/** Sisi baca. Tambahkan query khusus laporan/dashboard di sini. */
 interface ChartOfAccountQueryRepositoryInterface
 {
-    public function paginate(array $filters = [], int $perPage = 15): LengthAwarePaginator;
-    public function findOrFail(int $id): object;
+    /** @return PaginatedResult<\App\Domain\Accounting\ChartOfAccount\Entities\ChartOfAccount> */
+    public function paginate(ListCriteria $criteria): PaginatedResult;
 }
